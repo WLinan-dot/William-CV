@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>William Liñán León — CV</title>
+<meta name="description" content="Director de Proyectos Digitales & Growth | Operaciones Digitales | Automatización e IA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #14213D;
+    --navy-soft: #2A3A5C;
+    --paper: #FBFAF7;
+    --paper-alt: #F1EEE6;
+    --ink: #22252B;
+    --ink-soft: #565B66;
+    --line: #DAD6CB;
+    --accent: #A8763E;
+    --accent-soft: #EFE3D2;
+    --maxw: 780px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter', -apple-system, sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--navy); text-decoration-color: var(--accent); text-underline-offset:3px;}
+  a:hover{color:var(--accent);}
+
+  .wrap{max-width:var(--maxw); margin:0 auto; padding: 0 28px;}
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    background: var(--navy);
+    color: var(--paper);
+    padding: 72px 0 56px;
+    position:relative;
+    overflow:hidden;
+  }
+  header.hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      radial-gradient(circle at 85% 20%, rgba(168,118,62,0.35), transparent 45%),
+      radial-gradient(circle at 10% 90%, rgba(255,255,255,0.06), transparent 40%);
+    pointer-events:none;
+  }
+  .hero-inner{position:relative; z-index:1;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color: var(--accent-soft);
+    opacity:0.85;
+    margin:0 0 18px;
+  }
+  h1.name{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size: clamp(2.4rem, 6vw, 3.6rem);
+    line-height:1.02;
+    margin:0 0 14px;
+    letter-spacing:-0.01em;
+  }
+  p.role{
+    font-size: clamp(1rem, 2.4vw, 1.2rem);
+    color: var(--paper);
+    opacity:0.92;
+    max-width: 46ch;
+    margin: 0 0 28px;
+    font-weight:500;
+  }
+  .contact-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap: 8px 0;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+  }
+  .contact-row a, .contact-row span{
+    color: var(--paper);
+    opacity:0.85;
+  }
+  .contact-row a{text-decoration:none; border-bottom:1px solid rgba(251,250,247,0.35); padding-bottom:1px;}
+  .contact-row a:hover{opacity:1; border-color:var(--accent-soft); color:var(--accent-soft);}
+  .dot{margin:0 12px; opacity:0.4;}
+
+  /* ---------- NAV ---------- */
+  nav.toc{
+    background: var(--paper-alt);
+    border-bottom:1px solid var(--line);
+    position: sticky; top:0; z-index:10;
+  }
+  nav.toc .wrap{
+    display:flex; gap:22px; overflow-x:auto;
+    padding: 12px 28px;
+    scrollbar-width:none;
+  }
+  nav.toc .wrap::-webkit-scrollbar{display:none;}
+  nav.toc a{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color: var(--ink-soft);
+    text-decoration:none;
+    white-space:nowrap;
+    border-bottom:2px solid transparent;
+    padding-bottom:3px;
+  }
+  nav.toc a:hover{color:var(--navy); border-color:var(--accent);}
+
+  /* ---------- SECTIONS ---------- */
+  main{padding: 52px 0 90px;}
+  section{margin-bottom:52px; scroll-margin-top:64px;}
+  h2.section-title{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color: var(--accent);
+    margin:0 0 6px;
+    display:flex; align-items:center; gap:10px;
+  }
+  h2.section-title::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background: var(--line);
+  }
+  .lead{
+    font-family:'Fraunces', serif;
+    font-size: 1.28rem;
+    line-height:1.5;
+    color: var(--navy);
+    font-weight:400;
+    margin: 18px 0 0;
+  }
+  p{margin: 0 0 14px; color: var(--ink);}
+  .muted{color: var(--ink-soft);}
+
+  /* ---------- EXPERIENCE ---------- */
+  .job{
+    padding: 26px 0;
+    border-top:1px solid var(--line);
+  }
+  .job:first-of-type{border-top:none; padding-top:18px;}
+  .job-head{
+    display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:6px 18px;
+    margin-bottom:2px;
+  }
+  .job-title{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1.15rem;
+    color: var(--navy);
+  }
+  .job-dates{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color: var(--ink-soft);
+    white-space:nowrap;
+  }
+  .job-company{
+    font-weight:600;
+    font-size:0.95rem;
+    color: var(--ink);
+    margin-bottom:2px;
+  }
+  .job-context{
+    font-style:italic;
+    color: var(--ink-soft);
+    font-size:0.92rem;
+    margin: 6px 0 10px;
+  }
+  ul.bullets{
+    margin: 10px 0 0;
+    padding-left: 20px;
+  }
+  ul.bullets li{
+    margin-bottom:6px;
+    padding-left:2px;
+  }
+  ul.bullets li::marker{color: var(--accent);}
+
+  /* ---------- SKILL GRID ---------- */
+  .skill-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px 32px;
+    margin-top:20px;
+  }
+  .skill-block h3{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color: var(--navy);
+    margin:0 0 8px;
+  }
+  .skill-block p{color: var(--ink-soft); font-size:0.95rem; margin:0;}
+  @media (max-width:600px){
+    .skill-grid{grid-template-columns:1fr;}
+  }
+
+  /* ---------- TOOLS TAGS ---------- */
+  .tool-cat{margin-bottom:14px;}
+  .tool-cat .label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color: var(--accent);
+    display:block;
+    margin-bottom:8px;
+  }
+  .tags{display:flex; flex-wrap:wrap; gap:8px;}
+  .tag{
+    background: var(--accent-soft);
+    color: var(--navy);
+    border:1px solid var(--line);
+    padding: 4px 11px;
+    border-radius: 20px;
+    font-size:0.83rem;
+    font-weight:500;
+  }
+
+  /* ---------- EDUCATION LIST ---------- */
+  .edu-item{
+    padding: 12px 0;
+    border-bottom:1px dashed var(--line);
+    display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  }
+  .edu-item:last-child{border-bottom:none;}
+  .edu-name{font-weight:600; color:var(--ink);}
+  .edu-meta{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color: var(--ink-soft);
+    white-space:nowrap;
+  }
+
+  /* ---------- STRENGTHS ---------- */
+  .strengths{
+    display:flex; flex-wrap:wrap; gap:10px;
+    margin-top:16px;
+  }
+  .strength{
+    font-size:0.85rem;
+    color: var(--navy);
+    background: var(--paper-alt);
+    border:1px solid var(--line);
+    padding:6px 13px;
+    border-radius: 3px;
+  }
+
+  /* ---------- CLOSING ---------- */
+  .closing{
+    background: var(--navy);
+    color: var(--paper);
+    padding: 56px 0 64px;
+    margin-top: 20px;
+  }
+  .closing .lead{
+    color: var(--paper);
+    font-size:1.4rem;
+    margin-top:0;
+  }
+  .closing p.body2{color: rgba(251,250,247,0.82); max-width:60ch;}
+
+  footer{
+    text-align:center;
+    padding: 26px 0;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    color: var(--ink-soft);
+  }
+
+  @media print{
+    nav.toc{display:none;}
+    header.hero{padding:24px 0;}
+    .closing{background:none; color:var(--ink);}
+    .closing .lead, .closing p.body2{color:var(--ink);}
+    body{font-size:12.5px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <p class="eyebrow">Growth · Operaciones Digitales · Automatización + IA</p>
+    <h1 class="name">William Liñán León</h1>
+    <p class="role">Director de Proyectos Digitales &amp; Growth — conecto marketing, ventas, tecnología y operación para que las iniciativas avancen.</p>
+    <div class="contact-row">
+      <span>Bogotá D.C., Colombia · Remoto</span>
+      <span class="dot">·</span>
+      <a href="tel:+573232262172">+57 323 226 2172</a>
+      <span class="dot">·</span>
+      <a href="mailto:williamlinanleon@gmail.com">williamlinanleon@gmail.com</a>
+      <span class="dot">·</span>
+      <a href="https://www.linkedin.com/in/william-li%C3%B1an-l/" target="_blank" rel="noopener">linkedin.com/in/william-liñan-l</a>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="wrap">
+    <a href="#perfil">Perfil</a>
+    <a href="#experiencia">Experiencia</a>
+    <a href="#competencias">Competencias</a>
+    <a href="#herramientas">Herramientas</a>
+    <a href="#formacion">Formación</a>
+    <a href="#fortalezas">Fortalezas</a>
+  </div>
+</nav>
+
+<main>
+
+  <div class="wrap">
+
+    <section id="perfil">
+      <h2 class="section-title">Perfil profesional</h2>
+      <p class="lead">Ordeno iniciativas, convierto objetivos en acciones concretas e identifico cuellos de botella — conectando marketing, ventas, tecnología y operación.</p>
+      <p>Profesional de Growth, Operaciones Digitales y Automatización, con experiencia en startups, empresas B2B, formación especializada y proyectos propios. He trabajado en la estructuración de procesos de crecimiento, generación y gestión de leads, CRM, marketing digital, automatización, seguimiento comercial y optimización de procesos.</p>
+      <p>Tengo experiencia trabajando de forma autónoma y directamente con dirección, gestionando proyectos digitales desde la identificación del problema hasta la implementación de soluciones. Me interesa especialmente participar en proyectos de <strong>educación digital, crecimiento de comunidades y productos digitales</strong>, donde pueda combinar visión estratégica con capacidad de ejecución hands-on.</p>
+      <p class="muted">Propuesta de valor: <strong>Growth + Gestión de Proyectos + Operaciones + Automatización + IA.</strong> En TXF Ingeniería trabajé con un modelo que combina servicios de ingeniería y formación especializada para un nicho muy específico —ingenieros de petróleos— cubriendo captación, segmentación, CRM, nurturing, contenidos y automatización. Hoy, desde Impulso IO, aplico esa misma lógica al crecimiento de PYMES.</p>
+    </section>
+
+    <section id="experiencia">
+      <h2 class="section-title">Experiencia profesional</h2>
+
+      <div class="job">
+        <div class="job-head">
+          <span class="job-title">Fundador | Growth &amp; Automation Lead</span>
+          <span class="job-dates">Jun 2026 — Actualidad</span>
+        </div>
+        <div class="job-company">Impulso IO · Remoto</div>
+        <ul class="bullets">
+          <li>Diseño y desarrollo de soluciones de automatización comercial con IA para PYMES.</li>
+          <li>Diseño de procesos de captación, atención, calificación y seguimiento de leads.</li>
+          <li>Roadmaps y flujos de trabajo para transformar problemas operativos en iniciativas ejecutables.</li>
+          <li>Integración de Make.com, WhatsApp Business Cloud, Google Workspace, CRM e IA.</li>
+          <li>Landing pages, propuestas de valor y activos digitales orientados a generación de demanda.</li>
+          <li>Gestión integral de proyectos propios: objetivos, planificación, implementación y optimización.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-head">
+          <span class="job-title">Especialista de Growth y Automatización | Analista Comercial</span>
+          <span class="job-dates">Mar 2026 — May 2026</span>
+        </div>
+        <div class="job-company">TXF Ingeniería S.A.S. · Bogotá</div>
+        <p class="job-context">Empresa de ingeniería y formación especializada dirigida a un nicho profesional específico: ingenieros de petróleos.</p>
+        <ul class="bullets">
+          <li>Estructuración del crecimiento digital de la unidad de formación especializada.</li>
+          <li>Análisis y optimización del funnel de adquisición, de captación a conversión.</li>
+          <li>Organización y administración del CRM, pipeline y trazabilidad comercial.</li>
+          <li>Segmentación de una base de <strong>+4.000 contactos</strong> para email marketing y nurturing.</li>
+          <li>Automatizaciones no-code con Make.com para captura y distribución de leads.</li>
+          <li>Integración de ChatGPT y Claude para propuestas, scripts y documentación.</li>
+          <li>Liderazgo de la reestructuración del sitio web (negocio, contenidos, UX, SEO técnico).</li>
+          <li>Reporte directo a dirección.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-head">
+          <span class="job-title">Community Manager &amp; Automatización Digital</span>
+          <span class="job-dates">Ago 2024 — Actualidad</span>
+        </div>
+        <div class="job-company">The Mompe Beach Hostal</div>
+        <ul class="bullets">
+          <li>Gestión de comunicación digital, contenidos y atención de clientes.</li>
+          <li>Automatización de procesos de reservas con Google Calendar, Sheets y Make.com.</li>
+          <li>Organización de información operativa para reducir tareas manuales.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-head">
+          <span class="job-title">Lead Generation Specialist</span>
+          <span class="job-dates">Abr 2024 — Ago 2024</span>
+        </div>
+        <div class="job-company">LYD — Estudio de Comunicación · Remoto</div>
+        <ul class="bullets">
+          <li>Investigación de mercados y construcción de bases de prospectos B2B.</li>
+          <li>Segmentación de información para campañas digitales.</li>
+          <li>Generación y clasificación de leads.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-head">
+          <span class="job-title">Sales Development Representative LATAM</span>
+          <span class="job-dates">Sep 2023 — Feb 2024</span>
+        </div>
+        <div class="job-company">Construex · Remoto</div>
+        <ul class="bullets">
+          <li>Prospección y desarrollo de oportunidades B2B en Latinoamérica.</li>
+          <li>Generación, calificación y seguimiento de leads. Gestión de pipeline comercial.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-head">
+          <span class="job-title">Asesor Hunter / Comercial</span>
+          <span class="job-dates">Abr 2021 — May 2022</span>
+        </div>
+        <div class="job-company">Tul · Bogotá</div>
+        <ul class="bullets">
+          <li>Prospección, adquisición y seguimiento de clientes en startup tecnológica.</li>
+          <li>Gestión de cartera y participación en el desarrollo de la vertical TUL Constructor.</li>
+        </ul>
+      </div>
+
+    </section>
+
+    <section id="competencias">
+      <h2 class="section-title">Competencias clave</h2>
+      <div class="skill-grid">
+        <div class="skill-block">
+          <h3>Gestión de proyectos</h3>
+          <p>Organización de proyectos digitales, priorización de tareas, roadmaps, coordinación de actividades, documentación de procesos, identificación de cuellos de botella, mejora continua.</p>
+        </div>
+        <div class="skill-block">
+          <h3>Growth &amp; Marketing</h3>
+          <p>Lead generation, funnels de adquisición, nurturing, email marketing, generación de demanda, segmentación de audiencias, contenidos digitales, customer journey, marketing B2B.</p>
+        </div>
+        <div class="skill-block">
+          <h3>Operaciones</h3>
+          <p>CRM, pipeline management, seguimiento de KPIs, procesos comerciales, estandarización, automatización de tareas, reportes de avance.</p>
+        </div>
+        <div class="skill-block">
+          <h3>Tecnología e IA</h3>
+          <p>Automatización no-code, IA aplicada a negocios, integraciones, diseño de workflows, automatización de WhatsApp, IA generativa.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="herramientas">
+      <h2 class="section-title">Herramientas</h2>
+
+      <div class="tool-cat">
+        <span class="label">Gestión y productividad</span>
+        <div class="tags">
+          <span class="tag">Google Workspace</span><span class="tag">Sheets</span><span class="tag">Calendar</span><span class="tag">Gmail</span><span class="tag">Notion</span><span class="tag">Slack</span>
+        </div>
+      </div>
+      <div class="tool-cat">
+        <span class="label">CRM</span>
+        <div class="tags">
+          <span class="tag">Odoo CRM</span><span class="tag">HubSpot</span><span class="tag">Zoho</span>
+        </div>
+      </div>
+      <div class="tool-cat">
+        <span class="label">Automatización</span>
+        <div class="tags">
+          <span class="tag">Make.com</span><span class="tag">Webhooks</span><span class="tag">WhatsApp Business Cloud</span>
+        </div>
+      </div>
+      <div class="tool-cat">
+        <span class="label">Inteligencia artificial</span>
+        <div class="tags">
+          <span class="tag">ChatGPT</span><span class="tag">Claude</span><span class="tag">Gemini</span><span class="tag">Retell AI</span>
+        </div>
+      </div>
+      <div class="tool-cat">
+        <span class="label">Marketing &amp; growth</span>
+        <div class="tags">
+          <span class="tag">Meta Business Suite</span><span class="tag">Meta Ads</span><span class="tag">LinkedIn Sales Navigator</span><span class="tag">Shopify</span><span class="tag">Systeme.io</span>
+        </div>
+      </div>
+      <div class="tool-cat">
+        <span class="label">Prospección</span>
+        <div class="tags">
+          <span class="tag">Apollo.io</span><span class="tag">Apify</span><span class="tag">PhantomBuster</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="formacion">
+      <h2 class="section-title">Formación y certificaciones</h2>
+      <div class="edu-item">
+        <span class="edu-name">Introducción a la Inteligencia Artificial</span>
+        <span class="edu-meta">Platzi · Ago 2026</span>
+      </div>
+      <div class="edu-item">
+        <span class="edu-name">Fundamentos de los Agentes de IA: Implicaciones Empresariales y Perspectivas Éticas</span>
+        <span class="edu-meta">LinkedIn · Jun 2025</span>
+      </div>
+      <div class="edu-item">
+        <span class="edu-name">Marketing Digital y Comercio Electrónico</span>
+        <span class="edu-meta">Google</span>
+      </div>
+      <div class="edu-item">
+        <span class="edu-name">Diseño de Experiencia de Usuario (UX)</span>
+        <span class="edu-meta">Google</span>
+      </div>
+      <div class="edu-item">
+        <span class="edu-name">Software de Ventas y CRM</span>
+        <span class="edu-meta">HubSpot Academy</span>
+      </div>
+      <div class="edu-item">
+        <span class="edu-name">Salesforce para Gerentes de Ventas</span>
+        <span class="edu-meta">LinkedIn Learning</span>
+      </div>
+      <div class="edu-item">
+        <span class="edu-name">Diseño Gráfico <span class="muted">(estudios cursados, no finalizados)</span></span>
+        <span class="edu-meta">Centro de Estudios Artísticos y Técnicos</span>
+      </div>
+      <div class="edu-item">
+        <span class="edu-name">Adobe Photoshop, Illustrator y Dreamweaver</span>
+        <span class="edu-meta">SENA</span>
+      </div>
+      <p style="margin-top:18px;"><strong>Idiomas:</strong> Español (nativo) · Inglés (básico)</p>
+    </section>
+
+    <section id="fortalezas">
+      <h2 class="section-title">Fortalezas</h2>
+      <div class="strengths">
+        <span class="strength">Pensamiento estructurado</span>
+        <span class="strength">Organización y priorización</span>
+        <span class="strength">Autonomía</span>
+        <span class="strength">Comunicación clara</span>
+        <span class="strength">Capacidad de ejecución</span>
+        <span class="strength">Orientación a resultados</span>
+        <span class="strength">Resolución de problemas</span>
+        <span class="strength">Visión comercial</span>
+        <span class="strength">Aprendizaje rápido</span>
+        <span class="strength">Trabajo remoto</span>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<div class="closing">
+  <div class="wrap">
+    <p class="lead">No me limito a coordinar tareas: entiendo el problema, organizo el proceso e identifico qué está frenando el proyecto.</p>
+    <p class="body2">Mi experiencia combinando Growth, formación especializada, operaciones comerciales, automatización e Inteligencia Artificial me permite aportar tanto en la planificación como en la ejecución de proyectos digitales.</p>
+  </div>
+</div>
+
+<footer>
+  William Liñán León — CV actualizado 2026
+</footer>
+
+</body>
+</html>
